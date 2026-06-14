@@ -1,0 +1,70 @@
+.page {
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.card {
+  display: flex;
+  gap: 40px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.left {
+  flex: 1;
+}
+
+.right {
+  flex: 1;
+}
+
+.mainImage {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb {
+  width: 70px;
+  height: 60px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.colors {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.colorBtn {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.qty {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cartBtn {
+  padding: 12px 20px;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
