@@ -5,10 +5,10 @@ const product = {
   currency: "USD",
 
   images: [
-  "/img/img1.jpg",
-  "/img/img1.jpg",
-  "/img/img1.jpg"
-],
+    "/img/img1.jpg",
+    "/img/img2.svg",
+    "/img/img3.svg"
+  ],
 
   colors: ["Tan", "Black", "Brown"],
 

@@ -1,0 +1,6 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#e8ecef" />
+  <rect x="130" y="160" width="540" height="280" rx="30" fill="#2e2a26" />
+  <circle cx="400" cy="300" r="130" fill="#d1c1a1" />
+  <text x="400" y="330" fill="#222" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle">Wallet Back</text>
+</svg>

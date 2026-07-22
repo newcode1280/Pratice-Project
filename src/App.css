@@ -68,3 +68,70 @@
   border: none;
   border-radius: 5px;
 }
+
+.cartBadge {
+  display: inline-block;
+  background: #222;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 768px) {
+  .page {
+    padding: 15px;
+  }
+
+  .card {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+  }
+
+  .mainImage {
+    width: 100%;
+    height: auto;
+  }
+
+  .thumbs {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .thumb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .colors {
+    flex-wrap: wrap;
+  }
+
+  .colorBtn {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .qty {
+    justify-content: center;
+  }
+
+  .cartBtn {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}

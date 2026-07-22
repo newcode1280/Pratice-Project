@@ -1,6 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import product from "./productData";
 import "./App.css";
+import Gallery from "./components/Gallery";
+import ColorPicker from "./components/ColorPicker";
+import QuantityPicker from "./components/QuantityPicker";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -17,10 +20,12 @@ function App() {
   const [quantity, setQuantity] = useState(1);
 
   const [cart, setCart] = useState([]);
+  const [cartMessage, setCartMessage] = useState("");
+  const messageTimeoutRef = useRef(null);
 
   useEffect(() => {
     setTimeout(() => {
-      const success = true;
+      const success = Math.random() > 0.2;
 
       if (success) {
         setLoading(false);
@@ -29,6 +34,14 @@ function App() {
         setLoading(false);
       }
     }, 1000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (messageTimeoutRef.current) {
+        clearTimeout(messageTimeoutRef.current);
+      }
+    };
   }, []);
 
   if (loading) {
@@ -65,7 +78,8 @@ function App() {
   const handleAddToCart = () => {
     if (stockCount === 0) return;
 
-    setCart([
+    setCart(prevCart => [
+      ...prevCart,
       {
         color: selectedColor,
         quantity: quantity
@@ -73,7 +87,18 @@ function App() {
     ]);
 
     setQuantity(1);
-    alert("Added to cart!");
+    setCartMessage(
+      `Added ${quantity} ${selectedColor} ${quantity === 1 ? "item" : "items"} to cart.`
+    );
+
+    if (messageTimeoutRef.current) {
+      clearTimeout(messageTimeoutRef.current);
+    }
+
+    messageTimeoutRef.current = setTimeout(() => {
+      setCartMessage("");
+      messageTimeoutRef.current = null;
+    }, 3000);
   };
 
   const totalItems = cart.reduce(
@@ -85,31 +110,12 @@ function App() {
     <div className="page">
       <div className="card">
         {/* LEFT SIDE */}
-        <div className="left">
-          <img
-            src={selectedImage}
-            alt={product.name}
-            className="mainImage"
-          />
-
-          <div className="thumbs">
-            {product.images.map((img, i) => (
-              <img
-                key={i}
-                src={img}
-                alt={`product ${i + 1}`}
-                onClick={() => setSelectedImage(img)}
-                className="thumb"
-                style={{
-                  border:
-                    selectedImage === img
-                      ? "2px solid black"
-                      : "1px solid #ccc"
-                }}
-              />
-            ))}
-          </div>
-        </div>
+        <Gallery
+  selectedImage={selectedImage}
+  setSelectedImage={setSelectedImage}
+  images={product.images}
+  productName={product.name}
+/>
 
         {/* RIGHT SIDE */}
         <div className="right">
@@ -132,50 +138,25 @@ function App() {
             ))}
           </ul>
 
-          <h3>Colors</h3>
+          <h3>colooor</h3>
 
-          <div className="colors">
-            {product.colors.map((color) => {
-              const isOut = product.stock[color] === 0;
-
-              return (
-                <button
-                  key={color}
-                  onClick={() => {
-                    if (!isOut) {
-                      setSelectedColor(color);
-                      setQuantity(1);
-                    }
-                  }}
-                  disabled={isOut}
-                  className="colorBtn"
-                  style={{
-                    backgroundColor:
-                      selectedColor === color
-                        ? "black"
-                        : "white",
-                    color:
-                      selectedColor === color
-                        ? "white"
-                        : "black",
-                    opacity: isOut ? 0.4 : 1
-                  }}
-                >
-                  {color}
-                </button>
-              );
-            })}
-          </div>
+        <ColorPicker
+  colors={product.colors}
+  stock={product.stock}
+  selectedColor={selectedColor}
+  setSelectedColor={setSelectedColor}
+  setQuantity={setQuantity}
+/>
 
           <p>{stockMessage}</p>
 
           <h3>Quantity</h3>
 
-          <div className="qty">
-            <button onClick={decreaseQty}>-</button>
-            <span>{quantity}</span>
-            <button onClick={increaseQty}>+</button>
-          </div>
+          <QuantityPicker
+  quantity={quantity}
+  increaseQty={increaseQty}
+  decreaseQty={decreaseQty}
+/>
 
           <button
             onClick={handleAddToCart}
@@ -191,8 +172,11 @@ function App() {
               : "Add to Cart"}
           </button>
 
-          <p style={{ marginTop: "10px" }}>
+          <p style={{ marginTop: "10px", display: "flex", alignItems: "center", gap: "10px" }}>
             Cart Items: {totalItems}
+            {cartMessage && (
+              <span className="cartBadge">{cartMessage}</span>
+            )}
           </p>
         </div>
       </div>
